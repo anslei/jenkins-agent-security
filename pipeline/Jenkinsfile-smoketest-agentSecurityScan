@@ -1,0 +1,28 @@
+// Smoke test pipeline for the jenkins-agent-security shared library.
+// Runs a static-only scan (no external endpoint required) against a sample
+// agentic workflow checked into the repository.
+@Library('jenkins-agent-security@master') _
+
+pipeline {
+    agent {
+        kubernetes {
+            yaml libraryResource('../.ci/pod-template.yaml')
+        }
+    }
+    stages {
+        stage('Agent security scan') {
+            steps {
+                container('runtime') {
+                    script {
+                        agentSecurityScan('examples/langgraph-agent', [
+                                framework    : 'langgraph',
+                                scanners     : ['static'],
+                                failOn       : 'critical',
+                                archiveResults: true
+                        ])
+                    }
+                }
+            }
+        }
+    }
+}

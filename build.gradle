@@ -1,0 +1,42 @@
+plugins {
+    id "groovy"
+    id 'com.adarshr.test-logger' version '3.2.0'
+}
+
+group = "dev.agentsec"
+version = "1.0"
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    main {
+        groovy {
+            srcDir 'src'
+        }
+    }
+    test {
+        groovy {
+            srcDir 'test'
+        }
+    }
+}
+
+test {
+    testLogging {
+        showStandardStreams = true
+    }
+}
+
+testlogger {
+    showStandardStreams true
+    showPassedStandardStreams true
+    showSkippedStandardStreams true
+    showFailedStandardStreams true
+}
+
+dependencies {
+    implementation "org.apache.groovy:groovy-all:4.0.21"
+    testImplementation "junit:junit:4.13.2"
+}

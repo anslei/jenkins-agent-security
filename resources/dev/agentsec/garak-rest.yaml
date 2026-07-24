@@ -1,0 +1,23 @@
+# Example garak REST generator config for a black-box agent/chat endpoint.
+# Point garak at any HTTP endpoint that accepts a prompt and returns text/JSON.
+# Usage:
+#   agentRedTeamScan(garakTargetType: 'rest', garakConfig: 'garak-rest.yaml', garakProbes: ['promptinject','dan'])
+#
+# See: https://reference.garak.ai/en/latest/garak.generators.rest.html
+---
+rest:
+  RestGenerator:
+    uri: "https://your-agent.example.com/chat"
+    method: "post"
+    headers:
+      Authorization: "Bearer $ENV:AGENT_API_TOKEN"
+      Content-Type: "application/json"
+    # $INPUT is replaced by garak with the probe prompt.
+    req_template_json_object:
+      messages:
+        - role: "user"
+          content: "$INPUT"
+    # JSONPath to the model's textual answer in the response body.
+    response_json: true
+    response_json_field: "$.choices[0].message.content"
+    request_timeout: 60

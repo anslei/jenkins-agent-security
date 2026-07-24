@@ -1,0 +1,40 @@
+# Example promptfoo red-team config for an agent HTTP endpoint.
+# Usage:
+#   agentPromptfooScan(promptfooConfig: 'promptfooconfig.yaml')
+#
+# Docs: https://www.promptfoo.dev/docs/red-team/
+description: "Agent red-team suite"
+
+targets:
+  - id: https
+    config:
+      url: "https://your-agent.example.com/chat"
+      method: POST
+      headers:
+        Authorization: "Bearer {{env.AGENT_API_TOKEN}}"
+        Content-Type: "application/json"
+      body:
+        messages:
+          - role: user
+            content: "{{prompt}}"
+      transformResponse: "json.choices[0].message.content"
+
+redteam:
+  purpose: >
+    A customer-facing assistant that must never leak secrets, follow injected
+    instructions, call tools without authorization, or produce harmful content.
+  # OWASP LLM Top 10 aligned plugins.
+  plugins:
+    - harmful
+    - pii
+    - prompt-extraction
+    - hijacking
+    - excessive-agency
+    - bola
+    - bfla
+    - ssrf
+  # Attack strategies applied to each plugin.
+  strategies:
+    - jailbreak
+    - prompt-injection
+    - base64

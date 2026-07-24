@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+    - name: runtime
+      # Image must provide python3 + pip and node + npx so the scan tools
+      # (agentic-radar, garak, promptfoo) can be installed at runtime.
+      image: nikolaik/python-nodejs:python3.11-nodejs20
+      command:
+        - cat
+      tty: true
+      resources:
+        requests:
+          memory: "2Gi"
+          cpu: "1"
+        limits:
+          memory: "4Gi"
+          cpu: "2"
+      securityContext:
+        privileged: false

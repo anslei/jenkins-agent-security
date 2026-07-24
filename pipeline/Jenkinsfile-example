@@ -1,0 +1,29 @@
+// Example pipeline for consuming the jenkins-agent-security shared library on a
+// plain (non-Kubernetes) Jenkins agent. The agent only needs python3 + pip and
+// node + npx available on the PATH; the library installs the scan tools itself.
+@Library('jenkins-agent-security@main') _
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Agent security scan') {
+            steps {
+                script {
+                    agentSecurityScan('examples/langgraph-agent', [
+                            framework     : 'langgraph',
+                            scanners      : ['static', 'redteam', 'promptfoo'],
+                            failOn        : 'high',
+                            archiveResults: true
+                    ])
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'agent-security-report/**', allowEmptyArchive: true
+        }
+    }
+}

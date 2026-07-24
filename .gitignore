@@ -1,0 +1,24 @@
+.gradle/
+build/
+*.class
+
+# Scan tool outputs
+agent-security-results/
+*.sarif
+garak.log
+garak_runs/
+*.report.jsonl
+*.report.html
+promptfoo-output.*
+.promptfoo/
+
+# Python / Node local envs used by scan tools
+.venv/
+venv/
+__pycache__/
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.iml
