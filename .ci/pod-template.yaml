@@ -3,7 +3,7 @@ kind: Pod
 spec:
   containers:
     - name: runtime
-      # Image must provide python3 + pip and node + npx so the scan tools
+      # Image must provide python3 + uv and node + npx so the scan tools
       # (agentic-radar, garak, promptfoo) can be installed at runtime.
       image: nikolaik/python-nodejs:python3.11-nodejs20
       command:

@@ -103,13 +103,13 @@ class SharedMethodsAgentSec implements Serializable {
             }
         }
         info("Installing ${pkg} ...")
-        steps.sh "${pythonBin} -m pip install --quiet --upgrade '${pkg}'"
+        steps.sh "uv pip install --python '${pythonBin}' --system --quiet --upgrade '${pkg}'"
     }
 
     def installGarak(String version = "", String pythonBin = "python3") {
         String pkg = version?.trim() ? "garak==${version.trim()}" : "garak"
         info("Installing ${pkg} ...")
-        steps.sh "${pythonBin} -m pip install --quiet --upgrade '${pkg}'"
+        steps.sh "uv pip install --python '${pythonBin}' --system --quiet --upgrade '${pkg}'"
     }
 
     def ensurePromptfoo(String version = "latest") {

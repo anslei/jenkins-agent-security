@@ -1,5 +1,5 @@
 // Example pipeline for consuming the jenkins-agent-security shared library on a
-// plain (non-Kubernetes) Jenkins agent. The agent only needs python3 + pip and
+// plain (non-Kubernetes) Jenkins agent. The agent only needs python3 + uv and
 // node + npx available on the PATH; the library installs the scan tools itself.
 @Library('jenkins-agent-security@main') _
 

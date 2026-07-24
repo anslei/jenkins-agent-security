@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/anslei/jenkins-agent-security/security/advisories/new
+    about: Please report security issues privately, not as public issues.
+  - name: Question / discussion
+    url: https://github.com/anslei/jenkins-agent-security/discussions
+    about: Ask questions and discuss usage here.

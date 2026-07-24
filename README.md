@@ -1,5 +1,11 @@
 # jenkins-agent-security
 
+[![tests](https://github.com/anslei/jenkins-agent-security/actions/workflows/test.yml/badge.svg)](https://github.com/anslei/jenkins-agent-security/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+![Groovy](https://img.shields.io/badge/Groovy-4.0-blue.svg)
+![OWASP LLM Top 10](https://img.shields.io/badge/OWASP-LLM%20Top%2010-000000.svg)
+
 > `jenkins-agent-security` is a Jenkins shared library that scans an **AI agent**
 > for security weaknesses inside a CI pipeline and gates the build on the results.
 >
@@ -37,7 +43,7 @@ configurable `failOn` gate.
 ## Prerequisites
 
 * Add the library to your CI: `@Library('jenkins-agent-security@main') _`
-* A build agent that provides **python3 + pip** and **node + npx**
+* A build agent that provides **python3 + [uv](https://docs.astral.sh/uv/)** and **node + npx**
   (see [.ci/pod-template.yaml](.ci/pod-template.yaml)). The scan tools are
   installed at runtime.
 * Jenkins plugins:
@@ -82,7 +88,7 @@ agentSecurityScan('path/to/agent', [
 | `framework` | `langgraph` | agentic-radar framework: `langgraph`, `crewai`, `openai-agents`, `autogen`, `n8n`. |
 | `agentPath` | first positional arg / `.` | Source directory of the agent for static analysis. |
 | `hardenPrompts` | `false` | Run agentic-radar prompt hardening. |
-| `agenticRadarExtras` | `""` | pip extras, e.g. `crewai` or `openai-agents`. |
+| `agenticRadarExtras` | `""` | package extras, e.g. `crewai` or `openai-agents`. |
 | `garakTargetType` | `rest` | garak generator type (`rest`, `openai`, `huggingface`, ...). |
 | `garakTargetName` | `""` | garak model name (when applicable). |
 | `garakProbes` | `[promptinject, dan, encoding, leakreplay, xss]` | garak probe modules. |
@@ -182,6 +188,16 @@ pipeline/                   # smoke-test + example Jenkinsfiles
 * [agentic-radar](https://github.com/splx-ai/agentic-radar) — Apache-2.0
 * [garak](https://github.com/NVIDIA/garak) — Apache-2.0
 * [promptfoo](https://github.com/promptfoo/promptfoo) — MIT
+
+---
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) to get
+started, and note the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security
+issue, see [SECURITY.md](SECURITY.md).
+
+A runnable demo target lives in [examples/langgraph-agent](examples/langgraph-agent).
 
 ---
 
